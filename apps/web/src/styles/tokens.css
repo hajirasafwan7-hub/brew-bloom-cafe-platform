@@ -1,0 +1,64 @@
+:root {
+  /* Colors — from DESIGN.md */
+  --color-surface: #fcf9f3;
+  --color-surface-dim: #dcdad4;
+  --color-surface-bright: #fcf9f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3ed;
+  --color-surface-container: #f0eee8;
+  --color-surface-container-high: #ebe8e2;
+  --color-surface-container-highest: #e5e2dc;
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #45483f;
+  --color-inverse-surface: #31312d;
+  --color-inverse-on-surface: #f3f0ea;
+  --color-outline: #75786f;
+  --color-outline-variant: #c5c8bc;
+  --color-surface-tint: #536345;
+  --color-primary: #455538;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5d6d4e;
+  --color-on-primary-container: #dceec7;
+  --color-inverse-primary: #bbcca7;
+  --color-secondary: #7c5639;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fecaa5;
+  --color-on-secondary-container: #795336;
+  --color-tertiary: #7a402a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #97573f;
+  --color-on-tertiary-container: #ffe1d8;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #fcf9f3;
+  --color-on-background: #1c1c18;
+  --color-surface-variant: #e5e2dc;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 20px;
+  --spacing-margin-desktop: 80px;
+  --spacing-stack-sm: 8px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-lg: 32px;
+  --spacing-section-gap: 64px;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows — ambient depth per DESIGN.md */
+  --shadow-ambient: 0 8px 24px rgba(28, 28, 24, 0.1);
+  --shadow-card: 0 8px 24px rgba(28, 28, 24, 0.12);
+  --shadow-floating: 0 12px 32px rgba(69, 85, 56, 0.15);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 4px rgba(69, 85, 56, 0.35);
+}

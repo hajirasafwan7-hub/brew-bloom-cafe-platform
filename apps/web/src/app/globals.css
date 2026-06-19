@@ -1,0 +1,67 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-body-md text-on-surface antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-on-surface;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply border-b border-gray-300 bg-white/80 backdrop-blur-glass;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-200;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-lift:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .masonry {
+    column-gap: var(--spacing-gutter);
+  }
+
+  .masonry > * {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-gutter);
+  }
+}

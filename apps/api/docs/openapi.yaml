@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: Brew & Bloom API
+  description: Full café platform API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000/api/v1
+paths:
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Register a new customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDto'
+      responses:
+        '201':
+          description: User registered with access token
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDto'
+      responses:
+        '200':
+          description: Access token issued
+  /menu:
+    get:
+      tags: [menu]
+      summary: List menu items
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Menu items
+  /orders/draft:
+    post:
+      tags: [orders]
+      summary: Create draft order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDraftOrderDto'
+      responses:
+        '201':
+          description: Draft order created
+  /orders/checkout:
+    post:
+      tags: [orders]
+      summary: Initiate Stripe checkout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderId:
+                  type: string
+      responses:
+        '200':
+          description: Stripe client secret
+  /reservations/slots:
+    get:
+      tags: [reservations]
+      summary: Get available time slots
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: partySize
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Available slots
+  /reservations:
+    post:
+      tags: [reservations]
+      summary: Create reservation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReservationDto'
+      responses:
+        '201':
+          description: Reservation confirmed
+  /loyalty/me:
+    get:
+      tags: [loyalty]
+      summary: Get loyalty account
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Loyalty account with Bloom progress
+  /mood-board:
+    get:
+      tags: [mood-board]
+      summary: Paginated mood board gallery
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Gallery posts
+  /payments/webhook:
+    post:
+      tags: [payments]
+      summary: Stripe webhook handler
+      responses:
+        '200':
+          description: Event processed
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterDto:
+      type: object
+      required: [email, password, firstName, lastName]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        firstName:
+          type: string
+        lastName:
+          type: string
+    LoginDto:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    CreateDraftOrderDto:
+      type: object
+      required: [items, fulfillment]
+      properties:
+        fulfillment:
+          type: string
+          enum: [PICKUP, DELIVERY]
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              menuItemId:
+                type: string
+              quantity:
+                type: integer
+    CreateReservationDto:
+      type: object
+      required: [guestName, guestEmail, date, partySize]
+      properties:
+        guestName:
+          type: string
+        guestEmail:
+          type: string
+        date:
+          type: string
+          format: date-time
+        partySize:
+          type: integer
+        notes:
+          type: string
